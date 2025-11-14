@@ -3,125 +3,373 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Commons AI provides generative AI workshops and consulting services to Georgian businesses, government organizations, and educational institutions.">
-    <title>Commons AI - Generative AI Workshops & Consulting</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="description" content="Commons AI provides generative AI workshops and consulting to Georgian organizations. We also create AI-powered applications that serve the public good, particularly in education.">
+    <title>Commons AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Custom styles for geometric shapes and smooth scrolling */
-        html {
-            scroll-behavior: smooth;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        /* Triangle shape using CSS */
-        .triangle {
-            width: 0;
-            height: 0;
-            border-left: 6px solid transparent;
-            border-right: 6px solid transparent;
-            border-bottom: 10px solid currentColor;
+        :root {
+            --red: #D32F2F;
+            --yellow: #FFB300;
+            --black: #0A0A0A;
+            --white: #FAFAFA;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: var(--white);
+            color: var(--black);
+            line-height: 1.7;
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Minimal grain texture */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='4' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.015'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* Network visualization accent */
+        .network-viz {
+            position: fixed;
+            top: 50%;
+            right: -10%;
+            transform: translateY(-50%);
+            width: 800px;
+            height: auto;
+            opacity: 0.12;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Main container */
+        .wrapper {
+            display: flex;
+            min-height: 100vh;
+            align-items: center;
+            padding: 80px 60px 80px 100px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 650px;
+            position: relative;
+        }
+
+
+        /* Typography */
+        h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 72px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-bottom: 32px;
+            position: relative;
+            display: inline-block;
+            line-height: 1;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            top: -12px;
+            right: -20px;
+            width: 12px;
+            height: 12px;
+            background: var(--red);
+            border-radius: 50%;
+        }
+
+        h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--black);
+            margin-bottom: 56px;
+            line-height: 1.6;
+            max-width: 560px;
+        }
+
+        h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            color: var(--black);
+            margin-top: 48px;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+
+        p {
+            font-size: 17px;
+            color: var(--black);
+            margin-bottom: 20px;
+            line-height: 1.75;
+            max-width: 600px;
+        }
+
+        a {
+            color: var(--black);
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+
+        a:hover {
+            color: var(--red);
+            border-bottom-color: var(--red);
+        }
+
+        .highlight {
+            font-weight: 700;
+        }
+
+        /* Sections */
+        .team {
+            margin-top: 24px;
+        }
+
+        .contact {
+            margin-top: 56px;
+            padding-top: 32px;
+            border-top: 2px solid var(--black);
+            position: relative;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--red);
+        }
+
+        /* Language Switcher */
+        .lang-switcher {
+            position: fixed;
+            top: 40px;
+            right: 60px;
+            z-index: 200;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 20px;
+            letter-spacing: 1px;
+        }
+
+        .lang-switcher button {
+            background: none;
+            border: none;
+            color: var(--black);
+            cursor: pointer;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 20px;
+            letter-spacing: 1px;
+            padding: 0;
+            transition: color 0.25s ease;
+        }
+
+        .lang-switcher button:hover {
+            color: var(--red);
+        }
+
+        .lang-switcher button.active {
+            color: var(--red);
+            font-weight: bold;
+        }
+
+        .lang-switcher .separator {
+            margin: 0 8px;
+            color: var(--black);
+            opacity: 0.3;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .wrapper {
+                padding: 70px 50px;
+            }
+
+            h1 {
+                font-size: 60px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .wrapper {
+                padding: 50px 32px;
+            }
+
+            .lang-switcher {
+                top: 32px;
+                right: 32px;
+                font-size: 18px;
+            }
+
+            .lang-switcher button {
+                font-size: 18px;
+            }
+
+            h1 {
+                font-size: 48px;
+            }
+
+            h2 {
+                font-size: 18px;
+                margin-bottom: 44px;
+            }
+
+            h3 {
+                font-size: 24px;
+                margin-top: 40px;
+            }
+
+            p {
+                font-size: 16px;
+            }
+
+            .network-viz {
+                width: 500px;
+                right: -15%;
+                opacity: 0.15;
+            }
         }
     </style>
 </head>
-<body class="bg-white text-gray-900 font-sans">
-    <!-- Header with Navigation -->
-    <header class="border-b border-gray-200 py-8 md:py-10">
-        <div class="max-w-4xl mx-auto px-6 flex justify-between items-center">
-            <h1 class="text-xl md:text-2xl font-semibold tracking-tight">Commons AI</h1>
-            <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-gray-600">
-                <a href="#services" class="hover:text-gray-900 transition-colors">Services</a>
-                <span class="text-gray-300">•</span>
-                <a href="#about" class="hover:text-gray-900 transition-colors">About</a>
-                <span class="text-gray-300">•</span>
-                <a href="#contact" class="hover:text-gray-900 transition-colors">Contact</a>
-            </nav>
+<body>
+    <!-- Language Switcher -->
+    <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <span class="separator">/</span>
+        <button class="lang-btn" data-lang="ka">KA</button>
+    </div>
+
+    <!-- Network visualization accent -->
+    <img src="img/geometric-lines-white-background/2979.jpg" alt="" class="network-viz">
+
+    <div class="wrapper">
+        <div class="container">
+            <h1>COMMONS AI</h1>
+
+            <h2 data-i18n="tagline">We help Georgian organizations adopt generative Artificial Intelligence through practical workshops and strategic consulting.</h2>
+
+            <h3 data-i18n="what-we-do">WHAT WE DO</h3>
+
+            <p data-i18n="intro">Commons AI provides generative AI workshops and consulting to Georgian businesses, government organizations, and educational institutions.</p>
+
+            <p data-i18n="workshops">Our workshops cover practical applications of large language models (LLMs), prompt engineering, retrieval-augmented generation (RAG), and AI integration strategies. We focus on hands-on learning with accessible tools like ChatGPT, Claude, and custom AI solutions tailored to your organization's needs.</p>
+
+            <p data-i18n="consulting">Consulting services include AI opportunity assessment, solution architecture design, implementation roadmaps, and team training programs. We help you identify where AI can create real value, navigate the rapidly evolving landscape of AI tools, and build internal capabilities for long-term success.</p>
+
+            <p data-i18n="applications">A significant part of our work involves creating AI-powered applications that directly serve the public interest, particularly in the educational sector. Our goal is to use AI technologies to develop inclusive and accessible learning resources, which will promote the dissemination of knowledge and improve the quality of education for the people of Georgia.</p>
+
+            <h3 data-i18n="our-approach">OUR APPROACH</h3>
+
+            <p data-i18n="approach">We work across industries including finance, education, healthcare, the public sector, and technology. Our approach emphasizes practical implementation, ethical considerations, and sustainable AI adoption that aligns with your organizational goals.</p>
+
+            <!-- <h3 data-i18n="team">TEAM</h3>
+
+            <p class="team"><span data-i18n="team-intro">Founded by</span> <a href="mailto:tato@commons-ai.com">Tato Khundadze</a> <span data-i18n="ml-researcher">(ML researcher)</span>, <a href="mailto:shota@commons-ai.com">Shota Azikuri</a> <span data-i18n="ai-engineer">(AI engineer)</span>, <span data-i18n="and">and</span> <a href="mailto:sandro@commons-ai.com">Alexander Tsagareli</a> <span data-i18n="product-strategist">(product strategist)</span>.</p> -->
+
+            <div class="contact">
+                <p><span data-i18n="contact">For inquiries, email</span> <a href="mailto:info@commons-ai.com">info@commons-ai.com</a></p>
+            </div>
         </div>
-    </header>
+    </div>
 
-    <main>
-        <!-- Hero Section with Geometric Background -->
-        <section class="relative py-16 md:py-24 overflow-hidden">
-            <!-- Constructivist Geometric Background -->
-            <svg class="absolute top-0 right-0 w-full h-full pointer-events-none" style="opacity: 0.06;">
-                <circle cx="85%" cy="35%" r="450" fill="#000000"/>
-            </svg>
-            <svg class="absolute top-0 right-0 w-full h-full pointer-events-none" style="opacity: 0.04;">
-                <polygon points="1100,150 750,650 1450,650" fill="#1a1a1a"/>
-            </svg>
+    <script>
+        // Translations
+        const translations = {
+            en: {
+                'tagline': 'We help Georgian organizations adopt generative Artificial Intelligence through practical workshops and strategic consulting.',
+                'what-we-do': 'WHAT WE DO',
+                'intro': 'Commons AI provides generative AI workshops and consulting to Georgian businesses, government organizations, and educational institutions.',
+                'workshops': 'Our workshops cover practical applications of large language models (LLMs), prompt engineering, retrieval-augmented generation (RAG), and AI integration strategies. We focus on hands-on learning with accessible tools like ChatGPT, Claude, and custom AI solutions tailored to your organization\'s needs.',
+                'consulting': 'Consulting services include AI opportunity assessment, solution architecture design, implementation roadmaps, and team training programs. We help you identify where AI can create real value, navigate the rapidly evolving landscape of AI tools, and build internal capabilities for long-term success.',
+                'applications': 'A significant part of our work involves creating AI-powered applications that directly serve the public interest, particularly in the educational sector. Our goal is to use AI technologies to develop inclusive and accessible learning resources, which will promote the dissemination of knowledge and improve the quality of education for the people of Georgia.',
+                'our-approach': 'OUR APPROACH',
+                'approach': 'We work across industries including finance, education, healthcare, the public sector, and technology. Our approach emphasizes practical implementation, ethical considerations, and sustainable AI adoption that aligns with your organizational goals.',
+                'team': 'TEAM',
+                'team-intro': 'Founded by',
+                'ml-researcher': '(ML researcher)',
+                'ai-engineer': '(AI engineer)',
+                'and': 'and',
+                'product-strategist': '(product strategist)',
+                'contact': 'For inquiries, email'
+            },
+            ka: {
+                'tagline': 'ჩვენ ვეხმარებით ქართულ ორგანიზაციებს გენერაციული ხელოვნური ინტელექტის დანერგვაში პრაქტიკული ვორქშოფებისა და სტრატეგიული კონსალტინგის მეშვეობით.',
+                'what-we-do': 'რას ვაკეთებთ',
+                'intro': 'Commons AI უზრუნველყოფს გენერაციული AI-ის ვორქშოფებსა და კონსალტინგს ქართული ბიზნესებისთვის, სამთავრობო ორგანიზაციებისთვის და საგანმანათლებლო დაწესებულებებისთვის.',
+                'workshops': 'ჩვენი ვორქშოფები მოიცავს დიდი ენობრივი მოდელების (LLMs) პრაქტიკულ გამოყენებას, პრომპტ ინჟინერიას, მოძიებაზე დაფუძნებულ გენერაციას (RAG) და AI ინტეგრაციის სტრატეგიებს. ჩვენ ფოკუსირებული ვართ ხელმისაწვდომ ინსტრუმენტებთან პრაქტიკულ მუშაობაზე, როგორიცაა ChatGPT, Claude, და თქვენს ორგანიზაციაზე მორგებული AI გადაწყვეტილებები.',
+                'consulting': 'საკონსულტაციო მომსახურება მოიცავს AI შესაძლებლობების შეფასებას, გადაწყვეტილების არქიტექტურის დიზაინს, განხორციელების საგზაო რუკებსა და გუნდის ტრენინგის პროგრამებს. ჩვენ გეხმარებით განსაზღვროთ, სად შეუძლია AI-ს რეალური ღირებულების შექმნა, ნავიგაცია გაუწიოთ AI ინსტრუმენტების სწრაფად განვითარებად ლანდშაფტს და ააგოთ შიდა შესაძლებლობები გრძელვადიანი წარმატებისთვის.',
+                'applications': 'ჩვენი საქმიანობის მნიშვნელოვანი ნაწილია ხელოვნურ ინტელექტზე დაფუძნებული აპლიკაციების შექმნა, რომლებიც უშუალოდ საჯარო ინტერესს ემსახურება, განსაკუთრებით კი საგანმანათლებლო მიმართულებით. ჩვენი მიზანია, AI ტექნოლოგიები გამოვიყენოთ ინკლუზიური და ხელმისაწვდომი სასწავლო რესურსების შესაქმნელად, რაც ხელს შეუწყობს ცოდნის გავრცელებას და გააუმჯობესებს განათლების ხარისხს საქართველოს მოსახლეობისთვის.',
+                'our-approach': 'ჩვენი მიდგომა',
+                'approach': 'ჩვენ ვმუშაობთ სხვადასხვა ინდუსტრიაში, მათ შორის ფინანსებში, განათლებაში, ჯანდაცვაში, საჯარო სექტორსა და ტექნოლოგიებში. ჩვენი მიდგომა ხაზს უსვამს პრაქტიკულ განხორციელებას, ეთიკურ მოსაზრებებს და AI-ის მდგრად დანერგვას, რომელიც შეესაბამება თქვენს ორგანიზაციულ მიზნებს.',
+                'team': 'გუნდი',
+                'team-intro': 'დაარსებული',
+                'ml-researcher': '(ML მკვლევარი)',
+                'ai-engineer': '(AI ინჟინერი)',
+                'and': 'და',
+                'product-strategist': '(პროდუქტის სტრატეგი)',
+                'contact': 'მოთხოვნებისთვის, დაგვიკავშირდით'
+            }
+        };
 
-            <div class="max-w-4xl mx-auto px-6 relative z-10">
-                <h2 class="text-3xl md:text-4xl font-medium leading-tight tracking-tight mb-5 max-w-2xl">Bringing generative AI to Georgian organizations through expert workshops and consulting</h2>
-                <p class="text-base md:text-lg text-gray-600 leading-relaxed max-w-xl">We help businesses, government agencies, and educational institutions understand and implement AI solutions that drive real value.</p>
-            </div>
-        </section>
+        // Language switching functionality
+        let currentLang = localStorage.getItem('language') || 'en';
 
-        <!-- What We Offer Section -->
-        <section id="services" class="py-16 md:py-20">
-            <div class="max-w-4xl mx-auto px-6">
-                <div class="flex items-center gap-3 mb-10 md:mb-12">
-                    <span class="inline-block w-3 h-3 rounded-full bg-black"></span>
-                    <h3 class="text-xs md:text-sm font-semibold uppercase tracking-widest text-gray-500">What We Offer</h3>
-                </div>
+        function setLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('language', lang);
 
-                <div class="space-y-10 md:space-y-12 max-w-2xl">
-                    <div>
-                        <h4 class="text-xl md:text-2xl font-semibold mb-3 tracking-tight">Workshops</h4>
-                        <p class="text-base text-gray-600 leading-relaxed">Hands-on generative AI workshops tailored to your team's needs. We cover practical applications, ethical considerations, and implementation strategies to help your organization confidently adopt AI technologies.</p>
-                    </div>
+            // Update all translatable elements
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    element.innerHTML = translations[lang][key];
+                }
+            });
 
-                    <div>
-                        <h4 class="text-xl md:text-2xl font-semibold mb-3 tracking-tight">Consulting</h4>
-                        <p class="text-base text-gray-600 leading-relaxed">Strategic AI consulting services that help you identify opportunities, evaluate solutions, and implement effective AI systems. We work with businesses, government organizations, and educational institutions across Georgia.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+            // Update active button
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-lang') === lang) {
+                    btn.classList.add('active');
+                }
+            });
+        }
 
-        <!-- About Section -->
-        <section id="about" class="py-16 md:py-20">
-            <div class="max-w-4xl mx-auto px-6">
-                <div class="flex items-center gap-3 mb-5">
-                    <span class="inline-block triangle text-black"></span>
-                    <h3 class="text-xs md:text-sm font-semibold uppercase tracking-widest text-gray-500">About Us</h3>
-                </div>
-                <p class="text-base md:text-lg text-gray-600 leading-relaxed mb-10 md:mb-12 max-w-2xl">Commons AI was founded by three AI practitioners committed to democratizing access to generative AI knowledge in Georgia.</p>
+        // Initialize language on page load
+        setLanguage(currentLang);
 
-                <div class="space-y-10 max-w-2xl">
-                    <div>
-                        <h4 class="text-lg md:text-xl font-semibold mb-2 tracking-tight">Tato Khundadze</h4>
-                        <p class="text-base text-gray-600 leading-relaxed">Machine learning researcher focused on natural language processing. Brings deep technical expertise in transformer models and AI system design.</p>
-                    </div>
-
-                    <div>
-                        <h4 class="text-lg md:text-xl font-semibold mb-2 tracking-tight">Shota Azikuri</h4>
-                        <p class="text-base text-gray-600 leading-relaxed">AI engineer and educator with experience building production AI systems. Specializes in practical AI implementation and team training.</p>
-                    </div>
-
-                    <div>
-                        <h4 class="text-lg md:text-xl font-semibold mb-2 tracking-tight">Alexander Tsagareli</h4>
-                        <p class="text-base text-gray-600 leading-relaxed">Product strategist with a background in AI applications. Bridges the gap between technical capabilities and business value.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="py-16 md:py-20">
-            <div class="max-w-4xl mx-auto px-6">
-                <div class="flex items-center gap-3 mb-5">
-                    <span class="inline-block w-3 h-3 bg-black"></span>
-                    <h3 class="text-xs md:text-sm font-semibold uppercase tracking-widest text-gray-500">Get in Touch</h3>
-                </div>
-                <p class="text-base md:text-lg text-gray-600 leading-relaxed mb-5">Ready to explore how AI can benefit your organization?</p>
-                <a href="mailto:info@commons-ai.com" class="inline-block text-xl md:text-2xl font-medium text-gray-900 border-b-2 border-gray-900 pb-1 hover:opacity-70 transition-opacity">info@commons-ai.com</a>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-gray-200 py-10 mt-8">
-        <div class="max-w-4xl mx-auto px-6">
-            <p class="text-sm text-gray-500">&copy; 2025 Commons AI. All rights reserved.</p>
-        </div>
-    </footer>
+        // Add click listeners to language buttons
+        document.querySelectorAll('.lang-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const lang = button.getAttribute('data-lang');
+                setLanguage(lang);
+            });
+        });
+    </script>
 </body>
 </html>
