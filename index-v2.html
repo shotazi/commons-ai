@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Commons AI provides generative AI workshops and consulting services to Georgian businesses, government organizations, and educational institutions.">
+    <title>Commons AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.7;
+            padding: 80px 60px 80px 100px;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        /* Constructivist geometric accents */
+        .geo-accent {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .geo-circle {
+            top: 8%;
+            right: 5%;
+            width: 300px;
+            height: 300px;
+            border: 4px solid #000000;
+            border-radius: 50%;
+            opacity: 0.15;
+        }
+
+        .geo-rect {
+            bottom: 8%;
+            right: 8%;
+            width: 140px;
+            height: 140px;
+            background: #D32F2F;
+            opacity: 0.2;
+            transform: rotate(25deg);
+        }
+
+        .geo-line {
+            top: 5%;
+            left: 5%;
+            width: 3px;
+            height: 200px;
+            background: #D32F2F;
+            opacity: 0.25;
+            transform: rotate(-20deg);
+        }
+
+        .geo-triangle {
+            top: 50%;
+            right: 12%;
+            width: 0;
+            height: 0;
+            border-left: 60px solid transparent;
+            border-right: 60px solid transparent;
+            border-bottom: 100px solid #FDD835;
+            opacity: 0.18;
+            transform: rotate(-15deg);
+        }
+
+        .geo-yellow-rect {
+            bottom: 35%;
+            right: 25%;
+            width: 80px;
+            height: 120px;
+            background: #FDD835;
+            opacity: 0.15;
+            transform: rotate(8deg);
+        }
+
+        .geo-diagonal-line {
+            bottom: 20%;
+            left: 8%;
+            width: 4px;
+            height: 180px;
+            background: #000000;
+            opacity: 0.12;
+            transform: rotate(35deg);
+        }
+
+        .geo-small-circle {
+            top: 40%;
+            right: 3%;
+            width: 50px;
+            height: 50px;
+            background: #D32F2F;
+            border-radius: 50%;
+            opacity: 0.2;
+        }
+
+        .container {
+            max-width: 680px;
+            position: relative;
+            z-index: 1;
+            border-left: 5px solid #000000;
+            padding-left: 48px;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -40px;
+            width: 2px;
+            height: 100%;
+            background: #FDD835;
+        }
+
+        .container::after {
+            content: '';
+            position: absolute;
+            top: 60px;
+            left: -70px;
+            width: 100px;
+            height: 4px;
+            background: #D32F2F;
+            transform: rotate(-90deg);
+            transform-origin: left;
+        }
+
+        h1 {
+            font-size: 64px;
+            font-weight: 900;
+            margin-bottom: 56px;
+            letter-spacing: -1.5px;
+            position: relative;
+            display: inline-block;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            top: -12px;
+            right: -25px;
+            width: 14px;
+            height: 14px;
+            background: #D32F2F;
+            border-radius: 50%;
+        }
+
+        h2 {
+            font-size: 21px;
+            font-weight: 500;
+            color: #1a1a1a;
+            margin-bottom: 72px;
+            line-height: 1.65;
+            max-width: 580px;
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-top: 64px;
+            margin-bottom: 28px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        p {
+            font-size: 18px;
+            color: #1a1a1a;
+            margin-bottom: 28px;
+            line-height: 1.75;
+            max-width: 600px;
+        }
+
+        a {
+            color: #1a1a1a;
+            text-decoration: none;
+            border-bottom: 2px solid #D32F2F;
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+
+        a:hover {
+            color: #D32F2F;
+            border-bottom-color: #000000;
+        }
+
+        .highlight {
+            font-weight: 600;
+        }
+
+        .team {
+            margin-top: 32px;
+        }
+
+        .contact {
+            margin-top: 64px;
+            padding-top: 36px;
+            border-top: 2px solid #000000;
+            position: relative;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: 0;
+            width: 80px;
+            height: 2px;
+            background: #D32F2F;
+        }
+
+        .contact::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: 88px;
+            width: 40px;
+            height: 2px;
+            background: #FDD835;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 48px 28px;
+                justify-content: center;
+            }
+
+            .container {
+                border-left: 3px solid #000000;
+                padding-left: 28px;
+            }
+
+            .container::before,
+            .container::after {
+                display: none;
+            }
+
+            h1 {
+                font-size: 40px;
+            }
+
+            h2 {
+                font-size: 19px;
+            }
+
+            h3 {
+                font-size: 16px;
+            }
+
+            p {
+                font-size: 17px;
+            }
+
+            .geo-accent {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Geometric accents -->
+    <div class="geo-accent geo-circle"></div>
+    <div class="geo-accent geo-rect"></div>
+    <div class="geo-accent geo-line"></div>
+    <div class="geo-accent geo-triangle"></div>
+    <div class="geo-accent geo-yellow-rect"></div>
+    <div class="geo-accent geo-diagonal-line"></div>
+    <div class="geo-accent geo-small-circle"></div>
+
+    <div class="container">
+        <h1>Commons AI</h1>
+
+        <h2>We help Georgian organizations adopt generative AI through practical workshops and strategic consulting.</h2>
+
+        <h3>What We Do</h3>
+
+        <p>Commons AI provides generative AI <span class="highlight">workshops</span> and <span class="highlight">consulting</span> to Georgian businesses, government organizations, and educational institutions.</p>
+
+        <p>Our workshops cover practical applications of large language models, prompt engineering, retrieval-augmented generation (RAG), and AI integration strategies. We focus on hands-on learning with tools like ChatGPT, Claude, and custom AI solutions tailored to your organization's needs.</p>
+
+        <p>Consulting services include AI opportunity assessment, solution architecture design, implementation roadmaps, and team training programs. We help you identify where AI can create real value, navigate the rapidly evolving landscape of AI tools, and build internal capabilities for long-term success.</p>
+
+        <h3>Our Approach</h3>
+
+        <p>We work across industries including finance, education, healthcare, public sector, and technology. Our approach emphasizes practical implementation, ethical considerations, and sustainable AI adoption that aligns with your organizational goals.</p>
+
+        <h3>Team</h3>
+
+        <p class="team">Founded by <a href="mailto:tato@commons-ai.com">Tato Khundadze</a> (ML researcher), <a href="mailto:shota@commons-ai.com">Shota Azikuri</a> (AI engineer), and <a href="mailto:sandro@commons-ai.com">Alexander Tsagareli</a> (product strategist).</p>
+
+        <div class="contact">
+            <p>For inquiries, email <a href="mailto:info@commons-ai.com">info@commons-ai.com</a></p>
+        </div>
+    </div>
+</body>
+</html>
