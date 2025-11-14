@@ -48,11 +48,12 @@
         /* Network visualization accent */
         .network-viz {
             position: fixed;
-            top: 5%;
-            right: -5%;
-            width: 700px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 900px;
             height: auto;
-            opacity: 0.15;
+            opacity: 0.08;
             pointer-events: none;
             z-index: 0;
         }
@@ -62,7 +63,8 @@
             display: flex;
             min-height: 100vh;
             align-items: center;
-            padding: 80px 60px 80px 100px;
+            justify-content: center;
+            padding: 80px 60px;
             position: relative;
             z-index: 1;
         }
@@ -70,26 +72,9 @@
         .container {
             max-width: 650px;
             position: relative;
+            text-align: center;
         }
 
-        /* Minimal structural frame */
-        .frame-left {
-            position: absolute;
-            left: -40px;
-            top: 0;
-            width: 4px;
-            height: 100%;
-            background: var(--black);
-        }
-
-        .frame-accent {
-            position: absolute;
-            left: -55px;
-            top: 0;
-            width: 2px;
-            height: 100%;
-            background: var(--yellow);
-        }
 
         /* Typography */
         h1 {
@@ -120,7 +105,8 @@
             color: var(--black);
             margin-bottom: 56px;
             line-height: 1.6;
-            max-width: 560px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
         h3 {
@@ -135,28 +121,14 @@
             display: inline-block;
         }
 
-        h3::before {
-            content: '';
-            position: absolute;
-            left: -20px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 0;
-            height: 2px;
-            background: var(--red);
-            transition: width 0.3s ease;
-        }
-
-        h3:hover::before {
-            width: 12px;
-        }
 
         p {
             font-size: 17px;
             color: var(--black);
             margin-bottom: 20px;
             line-height: 1.75;
-            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
         a {
@@ -192,20 +164,11 @@
             content: '';
             position: absolute;
             top: -2px;
-            left: 0;
+            left: 50%;
+            transform: translateX(-50%);
             width: 60px;
             height: 2px;
             background: var(--red);
-        }
-
-        .contact::after {
-            content: '';
-            position: absolute;
-            top: -2px;
-            left: 66px;
-            width: 30px;
-            height: 2px;
-            background: var(--yellow);
         }
 
         /* Language Switcher */
@@ -255,11 +218,6 @@
             h1 {
                 font-size: 60px;
             }
-
-            .frame-left,
-            .frame-accent {
-                display: none;
-            }
         }
 
         @media (max-width: 768px) {
@@ -296,8 +254,8 @@
             }
 
             .network-viz {
-                width: 500px;
-                opacity: 1;
+                width: 600px;
+                opacity: 0.12;
             }
         }
     </style>
@@ -315,10 +273,6 @@
 
     <div class="wrapper">
         <div class="container">
-            <!-- Structural frame -->
-            <div class="frame-left"></div>
-            <div class="frame-accent"></div>
-
             <h1>COMMONS AI</h1>
 
             <h2 data-i18n="tagline">We help Georgian organizations adopt generative AI through practical workshops and strategic consulting.</h2>
